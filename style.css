@@ -1,0 +1,358 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+
+:root {
+  --negro: #100b0e;
+  --burdeos: #58182c;
+  --burdeos-claro: #812d48;
+  --dorado: #d9b66f;
+  --champagne: #f4e6ca;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(ellipse at 50% 10%, #54202f 0%, transparent 55%),
+    linear-gradient(135deg, #100b0e, #251018 55%, #100b0e);
+
+  color: var(--champagne);
+  overflow-x: hidden;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* FUEGOS ARTIFICIALES */
+
+#fuegos {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 55px 25px 110px;
+}
+
+.portada,
+.carta {
+  width: 100%;
+  max-width: 1050px;
+  text-align: center;
+  animation: aparecer 1.2s ease;
+}
+
+/* MARCOS */
+
+.marco,
+.contenido-carta {
+  position: relative;
+  padding: 85px 85px;
+  border: 1px solid rgba(217, 182, 111, 0.75);
+  outline: 1px solid rgba(217, 182, 111, 0.25);
+  outline-offset: 10px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(89, 24, 44, 0.65),
+      rgba(16, 11, 14, 0.95)
+    );
+
+  box-shadow:
+    0 0 60px rgba(217, 182, 111, 0.10),
+    inset 0 0 40px rgba(217, 182, 111, 0.04);
+}
+
+.adorno {
+  position: absolute;
+  color: var(--dorado);
+  font-size: 27px;
+}
+
+.superior {
+  top: 18px;
+  left: 22px;
+}
+
+.inferior {
+  bottom: 18px;
+  right: 22px;
+}
+
+/* CORAZÓN */
+
+.corazon {
+  color: var(--dorado);
+  font-size: 43px;
+  margin-bottom: 28px;
+  animation: latido 2s infinite;
+  text-shadow: 0 0 25px rgba(217, 182, 111, 0.6);
+}
+
+/* TEXTOS */
+
+.subtitulo {
+  color: var(--dorado);
+  letter-spacing: 6px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 400;
+  color: var(--champagne);
+}
+
+h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 8vw, 88px);
+  font-weight: 400;
+  color: var(--dorado);
+  margin: 10px 0 25px;
+}
+
+.separador {
+  color: var(--dorado);
+  letter-spacing: 7px;
+  margin: 28px 0;
+}
+
+.frase {
+  max-width: 620px;
+  margin: 0 auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.destinatario {
+  color: var(--dorado);
+  margin: 35px 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+}
+
+/* BOTONES */
+
+button {
+  border: 1px solid var(--dorado);
+  background: linear-gradient(135deg, #7a2a43, #451526);
+  color: var(--champagne);
+  padding: 17px 38px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+button:hover {
+  background: var(--dorado);
+  color: var(--negro);
+  transform: translateY(-4px);
+  box-shadow: 0 5px 30px rgba(217, 182, 111, 0.25);
+}
+
+/* CARTA */
+
+.carta {
+  max-width: 1050px;
+}
+
+.contenido-carta {
+  padding: 70px 90px;
+}
+
+.contenido-carta h2 {
+  font-size: 65px;
+}
+
+/* TEXTO */
+
+.texto-carta {
+  text-align: left;
+  margin-top: 30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  line-height: 1.9;
+}
+
+.texto-carta p {
+  margin-bottom: 25px;
+}
+
+.texto-carta .destacado {
+  text-align: center;
+  color: var(--dorado);
+  font-style: italic;
+  font-size: 28px;
+  margin: 40px 0;
+}
+
+.cierre {
+  text-align: center;
+  color: var(--dorado);
+  font-size: 29px;
+  font-style: italic;
+}
+
+/* FIRMA */
+
+.firma {
+  margin: 35px 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  line-height: 1.8;
+}
+
+.firma strong {
+  display: block;
+  color: var(--dorado);
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  font-weight: 400;
+}
+
+/* MÚSICA */
+
+.boton-musica {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 5;
+  padding: 14px 23px;
+  border-radius: 35px;
+  font-size: 12px;
+  background: rgba(88, 24, 44, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* OCULTAR */
+
+.oculto {
+  display: none;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes latido {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+  .contenedor {
+    padding: 35px 20px 90px;
+  }
+
+  .marco,
+  .contenido-carta {
+    padding: 55px 30px;
+  }
+
+  .frase {
+    font-size: 24px;
+  }
+
+  .texto-carta {
+    font-size: 21px;
+    line-height: 1.75;
+  }
+
+  .texto-carta .destacado {
+    font-size: 24px;
+  }
+
+  .subtitulo {
+    letter-spacing: 3px;
+  }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 480px) {
+
+  .marco,
+  .contenido-carta {
+    padding: 45px 22px;
+  }
+
+  h1 {
+    font-size: 43px;
+  }
+
+  h2 {
+    font-size: 57px;
+  }
+
+  .frase {
+    font-size: 21px;
+  }
+
+  .destinatario {
+    font-size: 24px;
+  }
+
+  .texto-carta {
+    font-size: 19px;
+  }
+
+  .texto-carta .destacado {
+    font-size: 22px;
+  }
+
+  .cierre {
+    font-size: 23px;
+  }
+
+  .boton-musica {
+    bottom: 12px;
+    right: 12px;
+  }
+
+}
